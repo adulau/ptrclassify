@@ -686,3 +686,73 @@ def test_route53_nameserver_provider_and_role():
 )
 def test_ptr_batch_patterns_keep_their_hostname_boundaries(hostname, unexpected):
     assert unexpected.isdisjoint(label.label for label in classify(hostname))
+
+
+@pytest.mark.parametrize(
+    ("record", "expected"),
+    [
+        (
+            "243.152.70.181.in-addr.arpa. PTR Dinamic-Tigo-181-70-152-243.tigo.com.co.",
+            {"dynamic"},
+        ),
+        ("dinamic-tigo186-97-89-76.tigo.com.co", {"dynamic"}),
+        ("bband-dyn253.95-103-190.t-com.sk", {"broadband", "dynamic"}),
+        ("static605.adntelecom.pe", {"static"}),
+        ("c-50-191-189-215.unallocated.comcastbusiness.net", {"reserved", "business"}),
+        ("162.29.62.179.unassigned.ridsa.com.ar", {"reserved"}),
+        ("34.106.broad.ha.dynamic.163data.com.cn", {"broadband", "residential", "dynamic"}),
+        ("d157-106-48.home4.cgocable.net", {"cable", "residential"}),
+        ("cm-182-17-245-250.revip14.asianet.co.th", {"cable"}),
+        ("zaq7d041dc8.rev.zaq.ne.jp", {"cable"}),
+        ("h195202190193.med.cm.kabsi.at", {"cable"}),
+        ("196-213-2-79.static.isadsl.co.za", {"dsl", "static"}),
+        ("adsl217.28.3.134.manx.net", {"dsl"}),
+        ("xdsl-213-196-250-21.nc.de", {"dsl"}),
+        ("38-186-118-231.tx.fiberfirstdns.com", {"fiber"}),
+        ("118-232-211-18.dynamic.kbronet.com.tw", {"broadband", "dynamic"}),
+        ("cpe-186-23-247-3.telecentro-reversos.com.ar", {"broadband", "customer"}),
+        ("24-117-35-249.cpe.sparklight.net", {"broadband", "customer"}),
+        ("m121-202-72-99.smartone.com", {"mobile", "customer"}),
+        ("apn-37-248-64-11.dynamic.gprs.plus.pl", {"dynamic", "mobile", "customer"}),
+        ("corporativo.gvt.net.br", {"business"}),
+        ("static-97-66-195-194.earthlinkbusiness.net", {"static", "business"}),
+        ("d57d3d74.static.ziggozakelijk.nl", {"static", "business"}),
+        ("m-8d3a1f30.on.site.uni-stuttgart.de", {"education"}),
+        ("mails1.cityoframsey.com", {"server"}),
+        ("client-192-255-227-169.hostwindsdns.com", {"hosting", "datacenter"}),
+        ("v564808.hosted-by-vdsina.com", {"hosting", "datacenter"}),
+        ("vwp6342.webpack.hosteurope.de", {"hosting", "datacenter"}),
+        ("shared-aoh37.rev.nazwa.pl", {"hosting", "datacenter"}),
+    ],
+)
+def test_subscriber_allocation_and_hosting_ptr_templates(record, expected):
+    assert expected <= {label.label for label in classify(record)}
+
+
+@pytest.mark.parametrize(
+    ("hostname", "expected_medium"),
+    [
+        ("dslb-188-104-177-111.188.104.pools.vodafone-ip.de", {"dsl"}),
+        ("ip-149-172-249-010.um42.pools.vodafone-ip.de", {"cable"}),
+        ("ip-149-172-249-010.other.pools.vodafone-ip.de", set()),
+    ],
+)
+def test_vodafone_pool_labels_follow_the_access_template(hostname, expected_medium):
+    tags = {label.label for label in classify(hostname)}
+    assert {"residential", "broadband"} <= tags
+    assert tags & {"dsl", "cable"} == expected_medium
+
+
+def test_aws_global_accelerator_uses_static_anycast_labels():
+    expected = {
+        'ptrclassify:allocation="static"',
+        'ptrclassify:network="anycast"',
+        'ptrclassify:provider="amazon-aws"',
+    }
+    labels = classify("a485844e4ffdfa8fa.awsglobalaccelerator.com")
+    assert {label.value for label in labels if label.category != "naming"} == expected
+    assert expected.isdisjoint(values("a485844e4ffdfa8fa.awsglobalaccelerator.com.example.net"))
+
+
+def test_iijmio_mail_gateway_is_a_server():
+    assert values("mo-sg1511.iijmio.jp") == {'ptrclassify:role="server"'}
