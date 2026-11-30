@@ -178,6 +178,21 @@ def test_additional_cloud_and_cdn_infrastructure_rules(hostname, expected):
     assert expected <= {label.label for label in classify(hostname)}
 
 
+@pytest.mark.parametrize(
+    ("record", "is_cdn"),
+    [
+        ("20.204.105.46.in-addr.arpa. PTR cluster020.hosting.cdn.ovh.net.", True),
+        ("CLUSTER024.hosting.cdn.ovh.net.", True),
+        ("cluster020.hosting.ovh.net", False),
+        ("cluster020.hosting.cdn.ovh.net.example.org", False),
+    ],
+)
+def test_ovh_hosting_and_cdn_classification(record, is_cdn):
+    labels = values(record)
+    assert 'ptrclassify:hosting="hosting"' in labels
+    assert ('ptrclassify:hosting="cdn"' in labels) is is_cdn
+
+
 def test_private_location_rules_are_extensible():
     classifier = PTRClassifier(extra_location_rules=[{
         "id": "location.example.site",

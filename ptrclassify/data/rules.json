@@ -494,6 +494,15 @@
     ]
   },
   {
+    "id": "cdn.ovh",
+    "category": "hosting",
+    "label": "cdn",
+    "confidence": 0.99,
+    "patterns": [
+      "^cluster[0-9]{3}\\.hosting\\.cdn\\.ovh\\.net$"
+    ]
+  },
+  {
     "id": "hosting.generic",
     "category": "hosting",
     "label": "hosting",
