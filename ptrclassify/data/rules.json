@@ -7,8 +7,11 @@
     "patterns": [
       "(?:^|[._-])dynamic(?:[._-]|$)",
       "(?:^|[._-])dyn(?:[._-]|$)",
-      "(?:^|[._-])dhcp(?:[._-]|$)",
-      "(?:^|[._-])pool(?:[._-]|$)"
+      "(?:^|[._-])dhcp[0-9]*(?:[._-]|$)",
+      "(?:^|[._-])pool(?:[._-]|$)",
+      "(?:^|[._-])dyndsl(?:[._-]|$)",
+      "\\.dynamicip\\.rima-tde\\.net$",
+      "^dslb-(?:[0-9]{1,3}-){3}[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.pools\\.vodafone-ip\\.de$"
     ]
   },
   {
@@ -19,7 +22,8 @@
     "patterns": [
       "(?:^|[._-])static(?:[._-]|$)",
       "(?:^|[._-])fixed(?:[._-]|$)",
-      "(?:^|[._-])sta(?:[._-]|$)"
+      "(?:^|[._-])sta(?:[._-]|$)",
+      "\\.staticip\\.rima-tde\\.net$"
     ]
   },
   {
@@ -42,7 +46,8 @@
       "(?:^|[._-])umts(?:[._-]|$)",
       "(?:^|[._-])lte(?:[._-]|$)",
       "(?:^|[._-])5g(?:[._-]|$)",
-      "(?:^|[._-])4g(?:[._-]|$)"
+      "(?:^|[._-])4g(?:[._-]|$)",
+      "(?:^|[._-])3g(?:[._-]|$)"
     ]
   },
   {
@@ -52,7 +57,8 @@
     "confidence": 0.98,
     "patterns": [
       "(?:^|[._-])cable(?:[._-]|$)",
-      "(?:^|[._-])docsis(?:[._-]|$)"
+      "(?:^|[._-])docsis(?:[._-]|$)",
+      "(?:^|[._-])catv[0-9]*(?:[._-]|$)"
     ]
   },
   {
@@ -62,9 +68,13 @@
     "confidence": 0.99,
     "patterns": [
       "(?:^|[._-])dsl(?:[._-]|$)",
-      "(?:^|[._-])adsl(?:[._-]|$)",
+      "(?:^|[._-])adsl(?:2(?:plus)?)?(?:[._-]|$)",
       "(?:^|[._-])vdsl(?:[._-]|$)",
-      "vodafonedsl"
+      "vodafonedsl",
+      "(?:^|[._-])dyndsl(?:[._-]|$)",
+      "^adsl[0-9]+-(?:[0-9]{1,3}-){3}[0-9]{1,3}\\.adsl[0-9]+-[0-9]+\\.iam\\.net\\.ma$",
+      "\\.bdsl\\.frontiernet\\.net$",
+      "^vodsl-[0-9]+\\.vo\\.lu$"
     ]
   },
   {
@@ -218,7 +228,9 @@
     "patterns": [
       "^server[-._]",
       "(?:^|[._-])server\\d*(?:[._-]|$)",
-      "(?:^|[._-])db\\d*(?:[._-]|$)"
+      "(?:^|[._-])db\\d*(?:[._-]|$)",
+      "^ns-[0-9]+\\.awsdns-cn-[0-9]+\\.com$",
+      "^cloudserver[0-9]+\\.home\\.pl$"
     ]
   },
   {
@@ -288,7 +300,10 @@
       "\\.ac\\.[a-z]{2}$",
       "(?:^|\\.)mit\\.edu$",
       "(?:^|\\.)uio\\.no$",
-      "(?:^|\\.)unamur\\.be$"
+      "(?:^|\\.)unamur\\.be$",
+      "\\.k12\\.[a-z]{2}\\.us$",
+      "(?:^|\\.)cuni\\.cz$",
+      "(?:^|\\.)udg\\.mx$"
     ]
   },
   {
@@ -319,7 +334,8 @@
     "confidence": 1.0,
     "patterns": [
       "\\.compute(?:-[0-9]+)?\\.amazonaws\\.com$",
-      "\\.compute\\.amazonaws\\.com$"
+      "\\.compute\\.amazonaws\\.com$",
+      "^ns-[0-9]+\\.awsdns-cn-[0-9]+\\.com$"
     ]
   },
   {
@@ -901,7 +917,8 @@
     "confidence": 0.98,
     "patterns": [
       "(?:^|[._-])vps(?:[._-]|$)",
-      "\\.vps\\.ovh\\.net$"
+      "\\.vps\\.ovh\\.net$",
+      "^vps[0-9]+(?:[.-]|$)"
     ]
   },
   {
@@ -911,7 +928,8 @@
     "confidence": 0.95,
     "patterns": [
       "(?:^|[._-])vps(?:[._-]|$)",
-      "\\.vps\\.ovh\\.net$"
+      "\\.vps\\.ovh\\.net$",
+      "^vps[0-9]+(?:[.-]|$)"
     ]
   },
   {
@@ -921,7 +939,8 @@
     "confidence": 0.94,
     "patterns": [
       "(?:^|[._-])vps(?:[._-]|$)",
-      "\\.vps\\.ovh\\.net$"
+      "\\.vps\\.ovh\\.net$",
+      "^vps[0-9]+(?:[.-]|$)"
     ]
   },
   {
@@ -1096,7 +1115,7 @@
     "label": "dsl",
     "confidence": 0.98,
     "patterns": [
-      "^dsl-.*-dynamic\\.prod-infinitum\\.com\\.mx$"
+      "^dsl-.*-dyn(?:amic)?\\.prod-infinitum\\.com\\.mx$"
     ]
   },
   {
@@ -1105,7 +1124,7 @@
     "label": "residential",
     "confidence": 0.95,
     "patterns": [
-      "^dsl-.*-dynamic\\.prod-infinitum\\.com\\.mx$"
+      "^dsl-.*-dyn(?:amic)?\\.prod-infinitum\\.com\\.mx$"
     ]
   },
   {
@@ -1114,7 +1133,8 @@
     "label": "cable",
     "confidence": 0.98,
     "patterns": [
-      "^modemcable.*\\.mc\\.videotron\\.ca$"
+      "^modemcable.*\\.mc\\.videotron\\.ca$",
+      "^modemcable[0-9]{1,3}(?:[.-][0-9]{1,3}){3}\\.static\\.videotron\\.ca$"
     ]
   },
   {
@@ -1187,7 +1207,7 @@
     "label": "dynamic",
     "confidence": 0.99,
     "patterns": [
-      "^dsl-.*-dynamic\\.prod-infinitum\\.com\\.mx$"
+      "^dsl-.*-dyn(?:amic)?\\.prod-infinitum\\.com\\.mx$"
     ]
   },
   {
@@ -1840,7 +1860,8 @@
       "^mta[-.]",
       "^owa\\.",
       "^websvr",
-      "^egress-"
+      "^egress-",
+      "^(?:mail|webmail)\\."
     ]
   },
   {
@@ -2242,7 +2263,7 @@
       "\\.broadband\\.corbina\\.ru$",
       "\\.dyn\\.bashtel\\.ru$",
       "\\.dyn\\.plus\\.net$",
-      "\\.broad\\.[^.]+\\.[^.]+\\.dynamic\\.163data\\.com\\.cn$",
+      "\\.(?:broad\\.[^.]+\\.[^.]+|[a-z]{2}\\.[a-z]{2})\\.dynamic\\.163data\\.com\\.cn$",
       "\\.vectranet\\.pl$",
       "\\.internetdsl\\.tpnet\\.pl$",
       "\\.adsl-dyn\\.isp\\.belgacom\\.be$",
@@ -2273,7 +2294,7 @@
       "\\.broadband\\.corbina\\.ru$",
       "\\.dyn\\.bashtel\\.ru$",
       "\\.dyn\\.plus\\.net$",
-      "\\.broad\\.[^.]+\\.[^.]+\\.dynamic\\.163data\\.com\\.cn$",
+      "\\.(?:broad\\.[^.]+\\.[^.]+|[a-z]{2}\\.[a-z]{2})\\.dynamic\\.163data\\.com\\.cn$",
       "\\.vectranet\\.pl$",
       "\\.cidr\\.odn\\.ne\\.jp$",
       "\\.orange\\.net\\.il$",
@@ -2399,7 +2420,9 @@
     "patterns": [
       "^undefined\\.hostname\\.localhost$",
       "^no-reverse-dns\\.",
-      "^nothing\\.attdns\\.com$"
+      "^nothing\\.attdns\\.com$",
+      "^localhost$",
+      "^surfnet-cidr-block-[0-9]{1,3}-[0-9]{1,3}\\.invalid$"
     ]
   },
   {
@@ -2552,7 +2575,10 @@
       "\\.openfiber\\.nl$",
       "\\.ftth\\.glasoperator\\.nl$",
       "\\.unifique\\.net$",
-      "\\.ttcl\\.co\\.tz$"
+      "\\.ttcl\\.co\\.tz$",
+      "^[0-9a-f]{8}\\.skybroadband\\.com$",
+      "\\.ap\\.so-net\\.ne\\.jp$",
+      "\\.dyn\\.user\\.ono\\.com$"
     ]
   },
   {
@@ -2564,7 +2590,13 @@
       "\\.novotelecom\\.ru$",
       "\\.worldnetbrasil\\.com\\.br$",
       "\\.unifique\\.net$",
-      "\\.ttcl\\.co\\.tz$"
+      "\\.ttcl\\.co\\.tz$",
+      "^[0-9a-f]{8}\\.skybroadband\\.com$",
+      "\\.ap\\.so-net\\.ne\\.jp$",
+      "\\.dyn\\.user\\.ono\\.com$",
+      "^abts-[a-z]+-dynamic-[0-9]{1,3}(?:\\.[0-9]{1,3}){3}\\.airtelbroadband\\.in$",
+      "\\.dynamic\\.3bb\\.co\\.th$",
+      "\\.dynamic\\.t-2\\.net$"
     ]
   },
   {
@@ -2573,7 +2605,8 @@
     "label": "cable",
     "confidence": 0.96,
     "patterns": [
-      "\\.v4\\.c-able\\.ne\\.jp$"
+      "\\.v4\\.c-able\\.ne\\.jp$",
+      "^cm-[0-9]{1,3}(?:[.-][0-9]{1,3}){3}\\.(?:buckeyecom\\.net|get\\.no)$"
     ]
   },
   {
@@ -2584,7 +2617,8 @@
     "patterns": [
       "\\.gpon\\.onetelecom\\.net\\.br$",
       "\\.openfiber\\.nl$",
-      "\\.ftth\\.glasoperator\\.nl$"
+      "\\.ftth\\.glasoperator\\.nl$",
+      "\\.client\\.pikara\\.ne\\.jp$"
     ]
   },
   {
@@ -2593,7 +2627,10 @@
     "label": "mobile",
     "confidence": 0.96,
     "patterns": [
-      "\\.iot\\.mopera\\.net$"
+      "\\.iot\\.mopera\\.net$",
+      "^(?:[0-9]{1,3}\\.){4}tmi\\.telenormobil\\.no$",
+      "^mob-(?:[0-9]{1,3}-){3}[0-9]{1,3}\\.net\\.vodafone\\.it$",
+      "^(?:[0-9]{1,3}-){3}[0-9]{1,3}\\.r\\.(?:airtel\\.(?:co\\.zm|mw|ug)|airtelkenya\\.com)$"
     ]
   },
   {
@@ -2602,7 +2639,13 @@
     "label": "customer",
     "confidence": 0.9,
     "patterns": [
-      "\\.iot\\.mopera\\.net$"
+      "\\.iot\\.mopera\\.net$",
+      "^(?:[0-9]{1,3}\\.){4}tmi\\.telenormobil\\.no$",
+      "^mob-(?:[0-9]{1,3}-){3}[0-9]{1,3}\\.net\\.vodafone\\.it$",
+      "^(?:[0-9]{1,3}-){3}[0-9]{1,3}\\.r\\.(?:airtel\\.(?:co\\.zm|mw|ug)|airtelkenya\\.com)$",
+      "\\.3g\\.claro\\.net\\.br$",
+      "\\.mobile\\.spark\\.co\\.nz$",
+      "\\.emome-ip\\.hinet\\.net$"
     ]
   },
   {
@@ -2615,7 +2658,9 @@
       "(?:^|[.-])hosted-by\\.denit\\.net$",
       "\\.host\\.secureserver\\.net$",
       "\\.revnet\\.host$",
-      "\\.rdns\\.scalabledns\\.com$"
+      "\\.rdns\\.scalabledns\\.com$",
+      "^cloudserver[0-9]+\\.home\\.pl$",
+      "\\.static\\.quadranet\\.com$"
     ]
   },
   {
@@ -2627,7 +2672,9 @@
       "(?:^|[.-])hosted-by\\.denit\\.net$",
       "\\.host\\.secureserver\\.net$",
       "\\.revnet\\.host$",
-      "\\.rdns\\.scalabledns\\.com$"
+      "\\.rdns\\.scalabledns\\.com$",
+      "^cloudserver[0-9]+\\.home\\.pl$",
+      "\\.static\\.quadranet\\.com$"
     ]
   }
 ]

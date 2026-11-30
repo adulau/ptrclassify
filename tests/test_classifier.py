@@ -588,3 +588,86 @@ def test_october_2026_isp_observations(hostname, expected):
 )
 def test_october_2026_hosting_provider_observations(hostname):
     assert {"hosting", "datacenter"} <= {label.label for label in classify(hostname)}
+
+
+@pytest.mark.parametrize(
+    ("record", "expected"),
+    [
+        (
+            "177.31.212.197.in-addr.arpa. PTR 177-31-212-197.r.airtel.co.zm.",
+            {"mobile", "customer"},
+        ),
+        ("37-90-81-102.r.airtel.ug", {"mobile", "customer"}),
+        ("127-107-115-137.r.airtel.mw", {"mobile", "customer"}),
+        ("127-235-230-105.r.airtelkenya.com", {"mobile", "customer"}),
+        ("46.67.166.40.tmi.telenormobil.no", {"mobile", "customer"}),
+        ("mob-37-178-138-223.net.vodafone.it", {"mobile", "customer"}),
+        ("179-240-149-147.3g.claro.net.br", {"mobile", "customer"}),
+        ("42-78-183-228.emome-ip.hinet.net", {"mobile", "customer"}),
+        ("122-63-174-96.mobile.spark.co.nz", {"mobile", "customer"}),
+        ("15.128.77.218.hk.hi.dynamic.163data.com.cn", {"dynamic", "residential", "broadband"}),
+        ("215.208.5.218.broad.zz.fj.dynamic.163data.com.cn", {"dynamic", "residential", "broadband"}),
+        ("33B755CC.skybroadband.com.", {"broadband", "residential"}),
+        ("abts-north-dynamic-080.110.161.122.airtelbroadband.in", {"dynamic", "broadband"}),
+        ("p3b92bc79.narant01.ap.so-net.ne.jp", {"broadband", "residential"}),
+        ("84.121.147.253.dyn.user.ono.com", {"dynamic", "broadband", "residential"}),
+        ("wbur-dhcp199.bu.edu", {"dynamic", "education"}),
+        (
+            "218.171.218.94.in-addr.arpa. PTR dslb-094-218-171-218.094.218.pools.vodafone-ip.de.",
+            {"dynamic", "dsl"},
+        ),
+        ("dyndsl-090-153-091-049-teleos.ewe-ip-backbone.de", {"dynamic", "dsl"}),
+        ("89.red-95-120-170.dynamicip.rima-tde.net", {"dynamic"}),
+        ("39.red-88-2-163.staticip.rima-tde.net", {"static"}),
+        ("adsl196-81-7-206-196.adsl196-1.iam.net.ma", {"dsl"}),
+        ("ip186-115-214-87.adsl2.static.versatel.nl", {"static", "dsl"}),
+        ("vodsl-646.vo.lu.", {"dsl"}),
+        ("modemcable128.232-70-69.static.videotron.ca", {"static", "cable"}),
+        ("cm-134-228-219-157.buckeyecom.net", {"cable"}),
+        ("catv61-89-208-4.sensyu.ne.jp", {"cable"}),
+        ("opt-202-84-80-134.client.pikara.ne.jp", {"fiber"}),
+        ("localhost", {"reserved"}),
+        ("surfnet-cidr-block-98-145.invalid", {"reserved"}),
+        ("fa-18.beth.k12.pa.us", {"education"}),
+        ("brand-nk-0186.koleje.cuni.cz", {"education"}),
+        ("35-239.nocv6.udg.mx", {"education"}),
+        ("webmail.nsi.nl", {"server"}),
+        ("cloudserver079963.home.pl", {"hosting", "datacenter", "server"}),
+        ("185.108.206.61.static.quadranet.com", {"static", "hosting", "datacenter"}),
+        ("vps8466-lb02.youcloud.hk", {"hosting", "datacenter", "virtual-machine"}),
+    ],
+)
+def test_ptr_batch_classification(record, expected):
+    assert expected <= {label.label for label in classify(record)}
+
+
+def test_infinitum_dyn_uses_existing_operator_rules():
+    labels = classify("dsl-187-134-59-237-dyn.prod-infinitum.com.mx")
+    rule_ids = {rule_id for label in labels for rule_id in label.rule_ids}
+    assert {"isp.infinitum.dsl", "isp.infinitum.res", "isp.infinitum.dynamic"} <= rule_ids
+
+
+def test_route53_nameserver_provider_and_role():
+    assert values("234.179.82.52.in-addr.arpa. PTR ns-1002.awsdns-cn-62.com.") == {
+        'ptrclassify:provider="amazon-aws"',
+        'ptrclassify:role="server"',
+    }
+
+
+@pytest.mark.parametrize(
+    ("hostname", "unexpected"),
+    [
+        ("vodsl-646.example.lu", {"dsl"}),
+        ("vodsl-office.vo.lu", {"dsl"}),
+        ("vodsl-646.vo.lu.example.net", {"dsl"}),
+        ("dns1.skybroadband.com", {"broadband", "residential"}),
+        ("router.tmi.telenormobil.no", {"mobile", "customer"}),
+        ("mob-37-178-138-223.net.vodafone.it.example.org", {"mobile", "customer"}),
+        ("177-31-212-197.r.airtel.net", {"mobile", "customer"}),
+        ("ns-1002.awsdns-cn-62.com.example.net", {"amazon-aws", "server"}),
+        ("staticip.example.net", {"static"}),
+        ("vps8466office.example.net", {"hosting", "virtual-machine"}),
+    ],
+)
+def test_ptr_batch_patterns_keep_their_hostname_boundaries(hostname, unexpected):
+    assert unexpected.isdisjoint(label.label for label in classify(hostname))
